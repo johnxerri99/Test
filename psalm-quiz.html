@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <title>Find Your Psalm | A prayer playlist</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172d3b;
+      --muted: #536875;
+      --paper: #fffdf8;
+      --canvas: #f5f1e9;
+      --blue: #235c70;
+      --blue-dark: #194756;
+      --mint: #dcece4;
+      --coral: #e47e63;
+      --line: #d9e0dc;
+      --focus: #bd5c42;
+      --shadow: 0 24px 70px rgba(35, 56, 62, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px 42px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 11% 9%, rgba(220, 236, 228, .9), transparent 32rem),
+        radial-gradient(ellipse at 91% 85%, rgba(242, 216, 199, .58), transparent 30rem),
+        var(--canvas);
+      font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+    }
+
+    button, a { font: inherit; }
+
+    .page { width: min(100%, 760px); margin: 0 auto; }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 4px 0 20px 4px;
+      color: var(--blue-dark);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 12px 12px 12px 4px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 1.1rem;
+      letter-spacing: 0;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .78);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      position: relative;
+      min-height: 185px;
+      padding: 34px clamp(24px, 7vw, 58px) 25px;
+      color: #fff;
+      background: var(--blue);
+      isolation: isolate;
+    }
+
+    .card-top::before, .card-top::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+    }
+
+    .card-top::before { width: 260px; height: 260px; right: -56px; top: -142px; }
+    .card-top::after { width: 180px; height: 180px; right: 25px; top: -87px; }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #c4dfd7;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      max-width: 570px;
+      margin-bottom: 10px;
+      font-size: clamp(2rem, 6vw, 3.05rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .top-subtitle {
+      max-width: 490px;
+      margin: 0;
+      color: #e0ede8;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .content { padding: clamp(24px, 6vw, 48px) clamp(24px, 7vw, 58px) 40px; }
+
+    .intro-copy {
+      max-width: 560px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.7;
+    }
+
+    .occasion-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .occasion-strip li, .genre {
+      border: 1px solid #d4e4dc;
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: #345d5b;
+      background: #eff6f1;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .primary, .secondary, .text-button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+    }
+
+    .primary {
+      padding: 0 22px;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 7px 16px rgba(35, 92, 112, .18);
+    }
+
+    .primary:hover:not(:disabled) { transform: translateY(-2px); background: var(--blue-dark); }
+    .primary:disabled { cursor: not-allowed; opacity: .42; box-shadow: none; }
+
+    .secondary {
+      padding: 0 18px;
+      color: var(--blue-dark);
+      background: #edf3ef;
+    }
+
+    .secondary:hover { background: #dfeae4; }
+    .text-button { min-height: 42px; padding: 0 10px; color: var(--muted); background: transparent; }
+    .text-button:hover { color: var(--ink); background: #f1f4f0; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .fine-print { margin: 17px 0 0; color: #6c7d82; font-size: .86rem; }
+
+    .progress-area { margin-bottom: 28px; }
+    .progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: .86rem; font-weight: 700; }
+    .progress-track { height: 8px; overflow: hidden; border-radius: 10px; background: #e8eeea; }
+    .progress-fill { height: 100%; border-radius: inherit; background: var(--coral); transition: width .25s ease; }
+
+    .question-title {
+      margin: 0 0 7px;
+      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .question-hint { margin: 0 0 22px; color: var(--muted); line-height: 1.5; }
+    .answers { display: grid; gap: 11px; margin-bottom: 23px; }
+
+    .answer {
+      display: flex;
+      width: 100%;
+      min-height: 62px;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 16px;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+    }
+
+    .answer:hover { transform: translateY(-1px); border-color: #8bada4; background: #fbfdfb; }
+    .answer[aria-pressed="true"] { border-color: var(--blue); background: #edf5f1; box-shadow: inset 0 0 0 1px var(--blue); }
+
+    .answer-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: #f2eee5;
+      font-size: 1rem;
+    }
+
+    .answer-label { font-weight: 700; line-height: 1.4; }
+    .question-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    .result-icon {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 21px 21px 21px 7px;
+      background: #f8e3d9;
+      font-size: 1.8rem;
+    }
+
+    .result-title { margin-bottom: 10px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; letter-spacing: -.045em; }
+    .result-summary { max-width: 570px; margin-bottom: 20px; color: var(--muted); font-size: 1.07rem; line-height: 1.7; }
+    .genre { display: inline-flex; margin-bottom: 22px; }
+
+    .notice {
+      margin: 0 0 26px;
+      border-left: 3px solid var(--coral);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      color: #42565e;
+      background: #fbf3ec;
+      line-height: 1.6;
+    }
+
+    .read-link { color: var(--blue-dark); font-weight: 800; text-underline-offset: 3px; }
+    .read-link:hover { color: var(--focus); }
+
+    .learn-more {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 13px;
+      margin-top: 32px;
+      border-top: 1px solid #e5e8e2;
+      padding-top: 24px;
+    }
+
+    .learn-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: #315f60; background: var(--mint); }
+    .learn-more h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learn-more p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+    .page-note { margin: 16px 8px 0; color: #677a7e; font-size: .83rem; line-height: 1.55; text-align: center; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 520px) {
+      body { padding: 17px 12px 28px; }
+      .masthead { margin-bottom: 14px; font-size: .68rem; }
+      .card { border-radius: 22px; }
+      .card-top { min-height: 170px; padding-top: 28px; }
+      .content { padding-top: 27px; padding-bottom: 30px; }
+      .question-controls { align-items: stretch; }
+      .question-controls .primary { flex: 1; }
+      .text-button { padding: 0 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="masthead" aria-label="The Psalms: a prayer playlist">
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <span>The Psalms · a prayer playlist</span>
+    </div>
+
+    <article class="card" aria-labelledby="page-title">
+      <header class="card-top">
+        <p class="eyebrow">A little check-in</p>
+        <h1 id="page-title">Find a psalm for this moment.</h1>
+        <p class="top-subtitle">Five quick questions. One place to start reading.</p>
+      </header>
+
+      <div class="content">
+        <section id="intro-view" aria-labelledby="intro-heading">
+          <h2 id="intro-heading" class="question-title">There’s more than one way to feel.</h2>
+          <p class="intro-copy">The Psalms hold celebrations, worries, anger, big questions, apologies, and hope. Choose what feels closest today and we’ll suggest a psalm to explore. There are no wrong answers, and your result is just a starting point.</p>
+          <ul class="occasion-strip" aria-label="Some occasions found in the Psalms">
+            <li>Joy</li><li>Stress</li><li>Loneliness</li><li>Questions</li><li>Fresh starts</li><li>Wonder</li>
+          </ul>
+          <div class="button-row">
+            <button class="primary" id="start-button" type="button">Start the quiz <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="fine-print">About one minute · Just for reflection</p>
+        </section>
+
+        <section id="question-view" aria-labelledby="question-title" hidden>
+          <div class="progress-area">
+            <div class="progress-meta"><span id="progress-label">Question 1 of 5</span><span>Pick what fits best</span></div>
+            <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+              <div class="progress-fill" id="progress-fill" style="width:20%"></div>
+            </div>
+          </div>
+          <h2 class="question-title" id="question-title" tabindex="-1"></h2>
+          <p class="question-hint" id="question-hint"></p>
+          <div class="answers" id="answers" role="group" aria-labelledby="question-title"></div>
+          <div class="question-controls">
+            <button class="text-button" id="back-button" type="button">← Back</button>
+            <button class="primary" id="next-button" type="button" disabled>Next <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="result-view" aria-labelledby="result-title" hidden>
+          <div class="result-icon" id="result-icon" aria-hidden="true">🌿</div>
+          <p class="eyebrow" style="color:#47756f">Your next read</p>
+          <h2 class="result-title" id="result-title" tabindex="-1"></h2>
+          <span class="genre" id="result-genre"></span>
+          <p class="result-summary" id="result-summary"></p>
+          <p class="notice" id="result-prompt"></p>
+          <div class="button-row">
+            <a class="primary" id="read-link" href="#" target="_blank" rel="noopener noreferrer">Read this psalm in Maltese <span aria-hidden="true">↗</span></a>
+            <button class="secondary" id="restart-button" type="button">Try again</button>
+          </div>
+          <aside class="learn-more" aria-label="What the quiz is about">
+            <span class="learn-icon" aria-hidden="true">✦</span>
+            <div>
+              <h3>The Psalms make room for real life.</h3>
+              <p>Some praise, some complain, some ask for help, and some give thanks. You can bring more than one feeling to a psalm—and your answer can change another day.</p>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </article>
+    <p class="page-note">This quiz is for reflection, not a label. If a different psalm catches your attention, follow it.</p>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        title: "What feeling is taking up the most space today?",
+        hint: "You can pick the closest one, even if it is not the whole story.",
+        answers: [
+          { text: "I’m thankful for something good, even if it’s small.", icon: "☀️", theme: "gratitude" },
+          { text: "My mind feels busy, worried, or overwhelmed.", icon: "〰️", theme: "trust" },
+          { text: "I feel left out, alone, or in need of comfort.", icon: "☁️", theme: "care" },
+          { text: "I’m frustrated that something feels unfair or wrong.", icon: "⚡", theme: "lament" }
+        ]
+      },
+      {
+        title: "If a friend could help with one thing, what would you ask for?",
+        hint: "Go with the kind of support that sounds most useful right now.",
+        answers: [
+          { text: "Listen while I say how hard this has been.", icon: "💬", theme: "lament" },
+          { text: "Remind me I’m cared for and not on my own.", icon: "🫶", theme: "care" },
+          { text: "Help me figure out what to do next.", icon: "🧭", theme: "guidance" },
+          { text: "Give me a chance to make things right and begin again.", icon: "🌱", theme: "renewal" }
+        ]
+      },
+      {
+        title: "Choose a scene that feels good to imagine.",
+        hint: "No need to overthink it—pick the one you’d step into.",
+        answers: [
+          { text: "A table with good food, familiar faces, and laughter.", icon: "🍊", theme: "gratitude" },
+          { text: "A safe place to pause while a storm passes.", icon: "🌧️", theme: "trust" },
+          { text: "A night sky that makes the world feel wonderfully big.", icon: "🌌", theme: "wonder" },
+          { text: "A path where help is there for the whole journey.", icon: "🥾", theme: "hope" }
+        ]
+      },
+      {
+        title: "When you have a quiet minute, what thought tends to return?",
+        hint: "This is about what comes to mind—not what you think you should feel.",
+        answers: [
+          { text: "I wish I could take back a choice and start fresh.", icon: "🔄", theme: "renewal" },
+          { text: "I’m trying to work out which direction is right for me.", icon: "🗺️", theme: "guidance" },
+          { text: "I wonder who I am and whether I really matter.", icon: "✨", theme: "wonder" },
+          { text: "I hope I’ll have what I need for what’s ahead.", icon: "🌅", theme: "hope" }
+        ]
+      },
+      {
+        title: "Which reminder would you most like to keep close?",
+        hint: "Pick the words you would want to hear today.",
+        answers: [
+          { text: "I can be honest about what hurts.", icon: "🌧️", theme: "lament" },
+          { text: "I don’t have to control every outcome.", icon: "🕊️", theme: "trust" },
+          { text: "I am not alone in this.", icon: "🤝", theme: "care" },
+          { text: "There is still something I can be thankful for.", icon: "🌼", theme: "gratitude" }
+        ]
+      }
+    ];
+
+    const results = {
+      gratitude: {
+        psalm: 100, title: "Psalm 100", genre: "A song of thanksgiving", icon: "🌼",
+        summary: "This short song turns attention toward joy, gratitude, and belonging. It can be a good read when you want to celebrate something—or practice noticing what is good.",
+        prompt: "As you read, notice how the psalm gives thanks together. What is one small thing you might want to name today?"
+      },
+      trust: {
+        psalm: 46, title: "Psalm 46", genre: "A song of trust in trouble", icon: "🌊",
+        summary: "This psalm imagines a world shaking with noise and change, then speaks of finding refuge and steadiness. It is a companion for days when everything feels like a lot.",
+        prompt: "Notice the movement from chaos toward stillness. Which part feels closest to your day?"
+      },
+      care: {
+        psalm: 23, title: "Psalm 23", genre: "A psalm of trust and care", icon: "🌿",
+        summary: "Using the image of a shepherd, this psalm describes being guided and cared for through both peaceful places and dark valleys. It is often read when someone needs comfort or company.",
+        prompt: "The psalm includes both green pastures and a dark valley. Notice what it says about being accompanied through each."
+      },
+      lament: {
+        psalm: 13, title: "Psalm 13", genre: "A psalm of lament", icon: "🌧️",
+        summary: "This is an honest prayer that asks how long a painful situation will last. It makes room for hard questions, then turns toward trust and song.",
+        prompt: "Notice that asking hard questions and finding hope can sit in the same prayer. You do not have to pretend everything is fine."
+      },
+      guidance: {
+        psalm: 25, title: "Psalm 25", genre: "A prayer for guidance", icon: "🧭",
+        summary: "This prayer asks for direction, teaching, and a way forward. It can be a place to bring a choice you are facing or a question you have not solved yet.",
+        prompt: "As you read, notice the requests for guidance. Is there one next step you want help seeing?"
+      },
+      renewal: {
+        psalm: 51, title: "Psalm 51", genre: "A prayer for forgiveness and renewal", icon: "🌱",
+        summary: "This psalm is a deeply honest request for forgiveness and a renewed heart. It speaks to regret and the hope of becoming different.",
+        prompt: "Notice the desire for a fresh start and inner change. What would making things right look like for you?"
+      },
+      wonder: {
+        psalm: 139, title: "Psalm 139", genre: "A song of wonder at being known", icon: "✨",
+        summary: "This psalm reflects on being known completely by God and on the wonder of being made. It can prompt questions about identity, worth, and what it means to be seen.",
+        prompt: "Notice what the psalm says about being known. Which image or idea stays with you?"
+      },
+      hope: {
+        psalm: 121, title: "Psalm 121", genre: "A song for the journey", icon: "🌅",
+        summary: "This is a travel song that looks for help and protection along the way. It can offer words for a new start, an uncertain stretch, or a journey ahead.",
+        prompt: "Notice the repeated sense of care through the journey. What part of the road ahead would you like support with?"
+      }
+    };
+
+    const introView = document.getElementById("intro-view");
+    const questionView = document.getElementById("question-view");
+    const resultView = document.getElementById("result-view");
+    const answersEl = document.getElementById("answers");
+    const nextButton = document.getElementById("next-button");
+    const backButton = document.getElementById("back-button");
+    const answerHistory = [];
+    let questionIndex = 0;
+
+    function showView(view) {
+      introView.hidden = view !== "intro";
+      questionView.hidden = view !== "question";
+      resultView.hidden = view !== "result";
+    }
+
+    function renderQuestion() {
+      const question = questions[questionIndex];
+      const number = questionIndex + 1;
+      document.getElementById("progress-label").textContent = `Question ${number} of ${questions.length}`;
+      const progressBar = document.getElementById("progress-bar");
+      progressBar.setAttribute("aria-valuenow", String(number));
+      document.getElementById("progress-fill").style.width = `${number / questions.length * 100}%`;
+      document.getElementById("question-title").textContent = question.title;
+      document.getElementById("question-hint").textContent = question.hint;
+      answersEl.replaceChildren();
+
+      question.answers.forEach((answer, answerIndex) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(answerHistory[questionIndex] === answer.theme));
+        button.innerHTML = `<span class="answer-icon" aria-hidden="true">${answer.icon}</span><span class="answer-label"></span>`;
+        button.querySelector(".answer-label").textContent = answer.text;
+        button.addEventListener("click", () => {
+          answerHistory[questionIndex] = answer.theme;
+          answersEl.querySelectorAll(".answer").forEach((option) => option.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          nextButton.disabled = false;
+        });
+        button.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+            event.preventDefault();
+            answersEl.children[(answerIndex + 1) % answersEl.children.length].focus();
+          } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            answersEl.children[(answerIndex - 1 + answersEl.children.length) % answersEl.children.length].focus();
+          }
+        });
+        answersEl.append(button);
+      });
+
+      backButton.disabled = questionIndex === 0;
+      backButton.style.visibility = questionIndex === 0 ? "hidden" : "visible";
+      nextButton.disabled = !answerHistory[questionIndex];
+      nextButton.innerHTML = questionIndex === questions.length - 1
+        ? 'See my psalm <span aria-hidden="true">→</span>'
+        : 'Next <span aria-hidden="true">→</span>';
+    }
+
+    function getWinningTheme() {
+      const scores = {};
+      answerHistory.forEach((theme) => { scores[theme] = (scores[theme] || 0) + 1; });
+      const highest = Math.max(...Object.values(scores));
+      const tiedThemes = new Set(Object.keys(scores).filter((theme) => scores[theme] === highest));
+      // In a tie, use the most recent answer among the tied themes.
+      return [...answerHistory].reverse().find((theme) => tiedThemes.has(theme));
+    }
+
+    function showResult() {
+      const result = results[getWinningTheme()];
+      document.getElementById("result-icon").textContent = result.icon;
+      document.getElementById("result-title").textContent = result.title;
+      document.getElementById("result-genre").textContent = result.genre;
+      document.getElementById("result-summary").textContent = result.summary;
+      document.getElementById("result-prompt").textContent = result.prompt;
+      document.getElementById("read-link").href = `https://malti.global.bible/bible/2cd26dfc051b0283-01/PSA.${result.psalm}`;
+      showView("result");
+      document.getElementById("result-title").focus();
+    }
+
+    document.getElementById("start-button").addEventListener("click", () => {
+      questionIndex = 0;
+      answerHistory.length = 0;
+      showView("question");
+      renderQuestion();
+      answersEl.querySelector("button")?.focus();
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (!answerHistory[questionIndex]) return;
+      if (questionIndex === questions.length - 1) {
+        showResult();
+      } else {
+        questionIndex += 1;
+        renderQuestion();
+        document.getElementById("question-title").focus();
+      }
+    });
+
+    backButton.addEventListener("click", () => {
+      if (questionIndex > 0) {
+        questionIndex -= 1;
+        renderQuestion();
+        const previousOption = [...answersEl.querySelectorAll(".answer")].find((option) => option.getAttribute("aria-pressed") === "true");
+        (previousOption || answersEl.querySelector("button"))?.focus();
+      }
+    });
+
+    document.getElementById("restart-button").addEventListener("click", () => {
+      questionIndex = 0;
+      answerHistory.length = 0;
+      showView("intro");
+      document.getElementById("start-button").focus();
+    });
+  </script>
+</body>
+</html>
